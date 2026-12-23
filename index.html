@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Certification Study Hub (2026): CCAR-F, CCDV-F v1.1 &amp; Diagnostic Roadmap</title>
+  <meta name="description" content="A practical, vendor-neutral engineering study hub comparing Claude Certified Architect (CCAR-F / CCA-F) and Developer (CCDV-F v1.1) tracks, with a 4-week roadmap, exam-domain checklist, and free diagnostic workflow." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #182342;
+      --text: #e6ecff;
+      --muted: #9fb0d9;
+      --accent: #6ea8fe;
+      --accent-soft: rgba(110, 168, 254, 0.14);
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(110, 168, 254, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 2.05rem; line-height: 1.2; margin: 14px 0 10px; }
+    h2 { font-size: 1.45rem; margin: 38px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.12rem; margin: 24px 0 8px; color: #ffffff; }
+    p { margin: 0 0 14px; color: var(--text); }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 780px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; text-decoration: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    figure {
+      margin: 22px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    pre {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #d6e4ff;
+    }
+    ul.checklist { list-style: none; padding-left: 0; margin: 12px 0; }
+    ul.checklist li {
+      padding: 6px 0 6px 26px;
+      position: relative;
+      border-bottom: 1px dashed rgba(255,255,255,0.06);
+    }
+    ul.checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Updated for Exam Guide v1.1 · December 2026</span>
+      <h1>Claude Certification Study Hub: CCAR-F, CCDV-F &amp; Practical Diagnostic Roadmap</h1>
+      <p class="lead">
+        Preparing for Anthropic&apos;s Claude certification exams is far easier when you test your instincts against realistic architecture and SDK scenarios early—rather than passively rereading documentation. This open study hub breaks down the differences between the Architect and Developer tracks, maps out a four-week preparation schedule, and highlights the deterministic engineering patterns that show up repeatedly in scored items.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://aicertexams.com/free-claude-practice-test-no-signup">Start Free 20-Q Diagnostic (No Sign-Up) →</a>
+        <a class="btn" href="https://aicertexams.com/claude-certified-architect">CCAR-F Architect Guide</a>
+        <a class="btn" href="https://aicertexams.com/claude-certified-developer">CCDV-F Developer Prep</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Track Comparison: CCAR-F vs. CCDV-F v1.1 vs. CCAR-P v1.1</h2>
+      <p>
+        Choosing the right starting track comes down to the work you ship day to day. Both foundational credentials cost $125, run 120 minutes, and require a scaled score of 720/1000 to pass—but they test meaningfully different engineering reflexes. If you are deciding which exam to book first, review the full <a href="https://aicertexams.com/claude-certified-architect-vs-developer">Claude Certified Architect vs. Developer comparison</a> alongside the table below.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Track</th>
+            <th>Fee &amp; Format</th>
+            <th>Core Scope</th>
+            <th>Best Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CCAR-F (CCA-F)</strong><br />Claude Certified Architect — Foundations</td>
+            <td>$125 · 60 questions<br />120 min · 720/1000 pass</td>
+            <td>5 domains: Agentic Architecture &amp; Orchestration, Tool Design &amp; MCP, Claude Code Workflows, Prompt Engineering, Context Management</td>
+            <td>Solutions architects, tech leads, and engineers designing multi-agent topologies and MCP tool ecosystems.</td>
+          </tr>
+          <tr>
+            <td><strong>CCDV-F v1.1</strong><br />Claude Certified Developer — Foundations</td>
+            <td>$125 · 70 questions (Dec 7 v1.1)<br />120 min · 720/1000 pass</td>
+            <td>8 domains: Messages API, SDK integration, structured outputs, prompt caching, evaluation pipelines, and production debugging</td>
+            <td>Application developers building backend services, streaming UIs, tool-calling loops, and automated eval harnesses.</td>
+          </tr>
+          <tr>
+            <td><strong>CCAR-P v1.1</strong><br />Claude Certified Architect — Professional</td>
+            <td>$175 · 70 questions (Dec 7 v1.1)<br />120 min · 720/1000 pass</td>
+            <td>7 domains covering enterprise governance, cost optimization, multi-team agent reliability, and production compliance patterns</td>
+            <td>Senior architects moving beyond single-team prototypes into regulated or high-throughput enterprise deployments.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A common mistake is treating <strong>CCAR-F</strong> as a purely theoretical architecture test or treating <strong>CCDV-F</strong> as a syntax quiz. In practice, both exams rely heavily on scenario-based items where you must reject plausible-sounding prompt-only workarounds in favor of deterministic application controls, strict schema validation, or clean loop termination rules.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Start With a No-Signup Baseline Diagnostic</h2>
+      <p>
+        Before committing to a rigid study calendar, run a timed diagnostic to expose your weakest domains while the material is still unfamiliar. On the <a href="https://aicertexams.com/free-claude-practice-test-no-signup">free 20-question Claude diagnostic practice test</a>, you can take a 35-minute timed baseline immediately in your browser with no account, no email, and no credit card—anonymous progress stays inside browser <code>localStorage</code>, and every option includes an explanation tied back to official Anthropic documentation.
+      </p>
+      <figure>
+        <img src="assets/aicert-diagnostic.png" alt="AI Cert Exams free 20-question Claude diagnostic test interface showing no-signup entry and sample stop_reason question" />
+        <figcaption>Figure 1: The no-signup 20-question diagnostic interface featuring instant exam-style scenario questions and key takeaways on how free vs. full timed mocks work.</figcaption>
+      </figure>
+      <p>
+        Treat your first diagnostic score as a heat map rather than a pass/fail verdict. Write down the exact two domains where you spent the most time second-guessing distractors—for most engineers coming from general LLM app development, those blind spots turn out to be <em>MCP error semantics</em>, <em>deterministic guardrails via hooks</em>, and <em>context window compaction strategies</em>.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Core Engineering Patterns Tested Across Architect &amp; Developer Exams</h2>
+      <p>
+        Many scenario questions reward one core principle: <strong>never rely on natural-language prompt instructions alone to enforce a hard invariant, security boundary, or loop termination condition.</strong>
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Deterministic Guardrails (Hooks over Prompts)</h3>
+          <p>
+            If a procurement agent must never invoke <code>issue_purchase_order</code> above $5,000 without a signed approval token, repeating the rule in uppercase inside the system prompt will still fail under adversarial or urgent vendor inputs. The exam-grade answer is a <strong>PreToolUse hook</strong> in application code that inspects the parsed tool arguments and blocks execution deterministically when the invariant is violated.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Explicit Agentic Loop Termination</h3>
+          <p>
+            When running Claude via the Messages API tool-use loop, always drive continuation from structured response signals: iterate only while <code>response.stop_reason === "tool_use"</code>, stop cleanly on <code>"end_turn"</code>, and enforce a bounded <code>max_steps</code> cap in code so malformed upstream tool results cannot trigger runaway token spend.
+          </p>
+        </div>
+      </div>
+      <pre><code>// Minimal exam-style tool loop guard (conceptual TypeScript)
+for (let step = 0; step &lt; MAX_STEPS; step++) {
+  const res = await client.messages.create({ model, max_tokens: 1024, tools, messages });
+  if (res.stop_reason === "end_turn") return res.content;
+  if (res.stop_reason !== "tool_use") throw new Error(`Unexpected stop: ${res.stop_reason}`);
+
+  // Enforce deterministic PreToolUse validation before executing side effects
+  const toolResults = await executeApprovedTools(res.content);
+  messages.push({ role: "assistant", content: res.content });
+  messages.push({ role: "user", content: toolResults });
+}
+throw new Error("Bounded MAX_STEPS reached without end_turn");</code></pre>
+      <figure>
+        <img src="assets/aicert-cca-f.png" alt="Claude Certified Architect (CCAR-F) scenario practice interface showing Agentic Architecture & Orchestration question" />
+        <figcaption>Figure 2: Inside the <a href="https://aicertexams.com/claude-certified-architect">Claude Certified Architect (CCAR-F)</a> practice track, showing a deterministic <code>PreToolUse</code> hook scenario from Domain 1.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4. Practical 4-Week Study Roadmap</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Focus Area</th>
+            <th>Concrete Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Week 1</strong></td>
+            <td>Baseline &amp; Core Blueprint</td>
+            <td>Complete the free 20-Q diagnostic; map every missed item to its official exam domain; read the official v1.1 blueprint delta notes.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 2</strong></td>
+            <td>Agentic Loops, Hooks &amp; MCP</td>
+            <td>Build one small local MCP server with structured error responses (<code>isError: true</code>) and one <code>PreToolUse</code> policy check; drill tool-design questions.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 3</strong></td>
+            <td>Context, Caching &amp; Evals</td>
+            <td>Practice long-context compaction, prompt caching breakpoints, structured JSON output schemas, and deterministic grading criteria for CCDV-F / CCAR-F overlap.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 4</strong></td>
+            <td>Full Timed Mocks &amp; Review</td>
+            <td>Sit at least two full 120-minute timed mocks under exam pacing; target 80%+ consistently before scheduling your Pearson VUE session.</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="assets/aicert-home.png" alt="AICertExams homepage overview with CCAR-F, CCDV-F, CCAO-F, and CCAR-P tracks" />
+        <figcaption>Figure 3: Track switcher covering CCAR-F (240 questions), CCDV-F (210 questions), CCAO-F (210 questions), CCAR-P (210 questions), and Claude Code drills.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>5. Pre-Exam Readiness Checklist</h2>
+      <ul class="checklist">
+        <li>I can explain when to enforce a business rule with a <code>PreToolUse</code> hook or schema validator instead of prompt instructions.</li>
+        <li>I know how to terminate a Messages API tool-use loop using <code>stop_reason</code> plus a bounded step counter.</li>
+        <li>I can distinguish MCP transient/recoverable tool errors (returned with actionable guidance) from fatal system failures.</li>
+        <li>I understand prompt caching prefix stability and why putting volatile timestamps at the top of a system prompt destroys cache hit rates.</li>
+        <li>I can choose between single-agent sequential calls, orchestrator-worker delegation, and forked sessions with clean state handoffs.</li>
+        <li>I have scored 80%+ on timed full-length scenario mocks and reviewed every distractor explanation, not just the questions I missed.</li>
+      </ul>
+      <p>
+        For full domain-by-domain mock exams across the developer track, explore the <a href="https://aicertexams.com/claude-certified-developer">Claude Certified Developer (CCDV-F v1.1) exam prep hub</a>, which pairs 15-question mini mocks with full 70-item timed simulations updated for the December 2026 blueprint.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Maintained as an open engineering study reference for Claude certification candidates. Always verify final registration policies, exam fees, and scheduling rules against the latest official Anthropic certification portal.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
